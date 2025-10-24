@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin — Gerenciar Cadastros</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:20px;color:#222}
+    h1{margin:0 0 12px}
+    .controls{margin-bottom:12px}
+    button{padding:8px 10px;margin-right:8px;cursor:pointer}
+    table{width:100%;border-collapse:collapse;margin-top:8px}
+    th,td{border:1px solid #ddd;padding:8px;text-align:left}
+    th{background:#f4f4f4}
+    .actions button{margin-right:6px}
+    /* modal simples */
+    .modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:1000}
+    .modal{background:#fff;padding:16px;border-radius:6px;min-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+    .row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+    .row input{flex:1;padding:8px}
+    .small{width:90px}
+    .note{font-size:0.9rem;color:#666;margin-top:8px}
+    .sr-only{position:absolute;left:-9999px}
+  </style>
+</head>
+<body>
+  <h1>Admin — Gerenciar Cadastros</h1>
+  <div class="controls">
+    <button id="btnNew" type="button">Novo cadastro</button>
+
+    <button id="btnClearAll" type="button" aria-label="Apagar todos os cadastros"
+        data-confirm="Deseja realmente apagar TODOS os cadastros e dados locais deste site neste navegador?">
+      Apagar todos
+    </button>
+
+    <button id="btnExport" type="button">Exportar CSV</button>
+  </div>
+
+  <table id="tbl" aria-describedby="tblNote">
+    <thead>
+      <tr><th>ID</th><th>Usuário</th><th>Email</th><th>Senha</th><th>Ações</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <p id="tblNote" class="note">Obs: Este painel lê a chave <code>users</code> no <code>localStorage</code>. Se o seu sistema de cadastro usa outra chave, substitua por essa chave no <code>admin.js</code>.</p>
+
+  <!-- Modal -->
+  <div id="modalBg" class="modal-bg" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" role="document">
+      <h3 id="modalTitle">Novo cadastro</h3>
+
+      <div class="row"><label style="width:80px">Usuário</label><input id="fUsername" type="text" autocomplete="username" /></div>
+      <div class="row"><label style="width:80px">Email</label><input id="fEmail" type="email" autocomplete="email" /></div>
+      <div class="row"><label style="width:80px">Senha</label><input id="fPassword" type="text" autocomplete="new-password" /></div>
+
+      <div style="text-align:right;margin-top:8px">
+        <button id="btnSave" type="button">Salvar</button>
+        <button id="btnCancel" type="button">Cancelar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- script separado -->
+  <script src="index.js"></script>
+</body>
+</html>
